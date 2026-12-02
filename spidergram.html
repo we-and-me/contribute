@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spidergram | We and Me</title>
+<meta name="description" content="Place your dot on the triangle: connection, clarity, new options.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDF4FA">
+<link rel="icon" href="/assets/master-green-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"ITC Avant Garde Gothic Pro";src:url(/assets/avantgardebold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --blue:#1071B9;--green:#8CC640;--green-text:#6BA51F;--purple:#903F97;--sky:#58ABDC;
+  --ink:#3C3C3C;--text:#4C4C50;--muted:#77777d;--line:#dfe6ee;
+  --pale-blue:#EDF4FA;--pale-green:#F6FAF0;--pale-purple:#F6F0F7;
+  --shadow:0 24px 60px -12px rgba(16,60,110,.22),0 2px 6px rgba(16,60,110,.06);
+  --head:"ITC Avant Garde Gothic Pro","Avant Garde",Figtree,system-ui,sans-serif;
+  --body:Figtree,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  min-height:100dvh;display:flex;flex-direction:column;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(46vmax 36vmax at 0% 0%,rgba(88,171,220,.30),rgba(88,171,220,0) 70%),
+    radial-gradient(34vmax 28vmax at 100% 6%,rgba(140,198,64,.18),rgba(140,198,64,0) 70%),
+    radial-gradient(50vmax 40vmax at 100% 100%,rgba(144,63,151,.18),rgba(144,63,151,0) 70%),
+    #f7fafd;
+}
+.wrap{flex:1;width:100%;max-width:600px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+body.wall .wrap{max-width:1500px;padding-top:3vh}
+.card{background:rgba(255,255,255,.92);border-radius:28px;box-shadow:var(--shadow);padding:24px 18px 22px}
+.label{display:flex;justify-content:center}
+.label>span{font-weight:700;font-size:14px;color:var(--blue);background:#fff;border:1px solid #d3e5f3;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;gap:8px}
+.label i{width:8px;height:8px;border-radius:50%;background:#e2483d;animation:live 1.8s infinite}
+.label.paused i{background:#b9b9bf;animation:none}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(226,72,61,.5)}70%{box-shadow:0 0 0 7px rgba(226,72,61,0)}100%{box-shadow:0 0 0 0 rgba(226,72,61,0)}}
+h1{font:700 clamp(28px,7.6vw,42px)/1.08 var(--head);color:var(--ink);text-align:center;text-wrap:balance;margin-top:16px;letter-spacing:-.01em}
+.hint{text-align:center;font-size:17px;line-height:1.5;margin:12px auto 0;max-width:36ch;text-wrap:balance}
+
+.legend{display:grid;gap:8px;margin:18px 0 4px}
+.legend div{display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.4}
+.legend b{flex:none;font-weight:700}
+.legend i{flex:none;width:11px;height:11px;border-radius:50%;transform:translateY(1px)}
+
+.tri{position:relative;margin:6px -6px 0}
+.tri svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tri svg.placing{cursor:crosshair}
+.corner{font:700 50px var(--head)}
+body.done:not(.wall) .legend,body.admin .legend{display:none}
+#meTag{paint-order:stroke;stroke:#fff;stroke-width:10px}
+.dot{transition:opacity .4s}
+.dot.new{animation:pop .5s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#me{transition:opacity .2s}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.4);opacity:0}}
+.corner{transition:opacity .25s,font-size .25s}
+.ripple{fill:none;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:ripple 1.1s ease-out forwards}
+@keyframes ripple{from{transform:scale(.3);opacity:.9}to{transform:scale(7);opacity:0}}
+#web line,#web polygon{stroke-dasharray:2600;stroke-dashoffset:2600;animation:spin 1.6s .2s ease forwards}
+@keyframes spin{to{stroke-dashoffset:0}}
+.card{animation:cardIn .7s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.tapme{font:700 34px var(--body);fill:var(--muted)}
+
+.readout{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:2px;min-height:32px}
+.readout{flex-wrap:nowrap}
+.readout span{white-space:nowrap;font:700 clamp(11.5px,3.4vw,15px) var(--body);border-radius:999px;padding:7px clamp(7px,2vw,12px);background:#fff;border:1px solid var(--line)}
+.btn{font:700 18px var(--body);border-radius:16px;border:0;min-height:60px;padding:0 22px;width:100%;margin-top:14px;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:var(--blue);color:#fff;
+  box-shadow:0 10px 24px -10px rgba(16,60,110,.45);transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid #cfe2f1;box-shadow:none}
+.link{display:block;margin:12px auto 0;background:none;border:0;font:700 16px var(--body);color:var(--blue);cursor:pointer;padding:8px;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(16,113,185,.3)}
+.thanks{display:flex;justify-content:center;margin-top:14px}
+.thanks span{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:16px;color:var(--green-text);background:var(--pale-green);border-radius:14px;padding:9px 14px}
+.count{text-align:center;font:700 16px var(--body);color:var(--muted);margin-top:8px}
+.lean{text-align:center;font-size:15px;color:var(--muted);margin-top:4px}
+.err{color:#c0392b;font-size:15px;text-align:center;min-height:20px;margin-top:8px}
+.fine{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+footer{text-align:center;padding-top:20px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* screen-share view */
+body.wall .label>span{font-size:clamp(14px,1.2vw,19px)}
+body.wall .card{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.9fr);gap:3vw;align-items:center;padding:3vh 3vw}
+body.wall h1{text-align:left;font-size:clamp(32px,3.6vw,60px);margin-top:18px}
+body.wall .label{justify-content:flex-start}
+body.wall .hint,body.wall .count,body.wall .lean{text-align:left;margin-left:0}
+body.wall .count{font-size:clamp(20px,1.8vw,30px);color:var(--ink);margin-top:22px}
+body.wall .lean{font-size:clamp(16px,1.3vw,21px)}
+body.wall .legend div{font-size:clamp(15px,1.25vw,20px)}
+body.wall .tri svg{max-height:84vh}
+.join{font:700 clamp(17px,1.5vw,24px) var(--body);color:var(--muted);margin-top:20px}
+.join b{color:var(--blue)}
+
+/* admin */
+.admin{margin-top:18px;display:grid;gap:10px}
+.admin input{font:500 17px var(--body);border:2px solid var(--line);border-radius:14px;padding:14px;width:100%;outline:none}
+.admin input:focus{border-color:var(--blue)}
+.admin .row{display:flex;gap:10px}.admin .row .btn{margin-top:0}
+.past{margin-top:8px;font-size:15px;line-height:1.7}
+.past a{color:var(--blue);font-weight:700}
+.status{font:700 16px var(--body);text-align:center;color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:899px){body.wall .card{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    <div class="side">
+      <div class="label" id="live"><span><i></i><span id="liveTxt">Live: Spidergram</span></span></div>
+      <h1 id="title">Place your dot.</h1>
+      <p class="hint" id="hint">Think about your experience so far. Tap the spot on the triangle that matches the balance you felt.</p>
+      <div class="legend">
+        <div><i style="background:var(--purple)"></i><span><b style="color:var(--purple)">Connection:</b> Are you deepening relationships with group members?</span></div>
+        <div><i style="background:var(--blue)"></i><span><b style="color:var(--blue)">Clarity:</b> Are you gaining a clearer picture of our context and why it matters?</span></div>
+        <div><i style="background:var(--green-text)"></i><span><b style="color:var(--green-text)">New Options:</b> Are you exploring new possibilities for next steps and the future?</span></div>
+      </div>
+      <p class="join" id="join" hidden>Add your dot at <b>contribute.weand.me/spidergram</b></p>
+      <p class="count" id="count" hidden></p>
+      <p class="lean" id="lean" hidden></p>
+    </div>
+
+    <div class="main">
+      <div class="tri">
+        <svg id="svg" viewBox="0 0 1000 900" aria-label="Triangle with Connection at the top, Clarity bottom left, New Options bottom right">
+          <defs>
+            <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter>
+            <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F0F7"/><stop offset="1" stop-color="#EDF4FA"/></linearGradient>
+          </defs>
+          <text class="corner" id="cC" x="500" y="62" text-anchor="middle" fill="#903F97">Connection</text>
+          <polygon id="poly" points="500,105 92,812 908,812" fill="url(#fill)" stroke="#3C3C3C" stroke-width="7" stroke-linejoin="round"/>
+          <g id="web" fill="none" stroke="#3C3C3C" stroke-opacity=".15" stroke-width="2.5"></g>
+          <g id="glow" filter="url(#blur)" opacity=".55"></g>
+          <g stroke="#3C3C3C" stroke-opacity=".12" stroke-width="3" stroke-dasharray="10 12">
+            <line x1="500" y1="105" x2="500" y2="812"/><line x1="92" y1="812" x2="704" y2="458.5"/><line x1="908" y1="812" x2="296" y2="458.5"/>
+          </g>
+          <circle cx="500" cy="576.3" r="9" fill="#3C3C3C" fill-opacity=".18"/>
+          <text class="corner" id="cK" x="30" y="878" fill="#1071B9">Clarity</text>
+          <text class="corner" id="cO" x="970" y="878" text-anchor="end" fill="#6BA51F">New Options</text>
+          <text class="tapme" id="tapme" x="500" y="640" text-anchor="middle">Tap to place your dot</text>
+          <g id="dots"></g>
+          <g id="me" opacity="0">
+            <circle class="pulse" r="34" fill="none" stroke="#1071B9" stroke-width="5"/>
+            <circle r="34" fill="#fff" stroke="#1071B9" stroke-width="6"/>
+            <circle r="20" fill="#1071B9"/>
+            <text id="meTag" y="-50" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="34" fill="#1071B9">You</text>
+          </g>
+        </svg>
+      </div>
+      <div class="readout" id="readout"></div>
+
+      <div id="placeUi">
+        <button class="btn" id="send" type="button" disabled>Add my dot</button>
+        <p class="err" id="err"></p>
+        <p class="fine">Anonymous. Your dot joins everyone else’s on the shared triangle.</p>
+      </div>
+      <div id="doneUi" hidden>
+        <div class="thanks"><span>✓ Your dot is on the triangle.</span></div>
+        <button class="link" id="move" type="button">Move my dot</button>
+      </div>
+
+      <div class="admin" id="adminUi" hidden>
+        <div id="lock">
+          <input id="key" type="password" placeholder="Admin passcode" autocomplete="current-password">
+          <button class="btn" id="unlock" type="button">Unlock</button>
+        </div>
+        <div id="ctrl" hidden>
+          <p class="status" id="aStatus"></p>
+          <input id="label" type="text" placeholder="Next round name (optional)" maxlength="60">
+          <button class="btn" id="newRound" type="button">Start a new round</button>
+          <div class="row">
+            <button class="btn ghost" id="pause" type="button">Pause plotting</button>
+            <a class="btn ghost" id="wallLink" href="?view=wall" target="_blank" style="text-decoration:none">Screen-share view</a>
+          </div>
+          <div class="past" id="past"></div>
+        </div>
+        <p class="err" id="aErr"></p>
+      </div>
+    </div>
+  </div>
+  <footer><img src="/assets/url-blue.png" alt="www.weand.me" width="176" height="22"></footer>
+  <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+</main>
+
+<script>
+/* contribute.weand.me/spidergram  (Keith McCandless + Nancy White's Spidergram Mirror, part 1: the triangle)
+   ?view=wall            big screen-share view of every dot (add &round=<id> for a past round)
+   ?view=admin           passcode, start a new round, pause/reopen plotting                       */
+const API = location.hostname.startsWith("contribute-api") ? "" : "https://contribute-api.weand.me";
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const VIEW = params.get("view") || "";
+const PAST = params.get("round") || "";
+const A = [500, 105], B = [92, 812], C = [908, 812];           // Connection, Clarity, New Options
+const COLORS = ["#903F97", "#1071B9", "#8CC640", "#58ABDC", "#F2A33A"];
+const NS = "http://www.w3.org/2000/svg";
+const svg = $("#svg");
+function web() { // faint spider-web rings, a nod to the name
+  const g = $("#web"), mid = toXY([1 / 3, 1 / 3]);
+  [.25, .5, .75].forEach(t => {
+    const pts = [A, B, C].map(([x, y]) => [mid[0] + (x - mid[0]) * t, mid[1] + (y - mid[1]) * t].map(v => v.toFixed(1)).join(","));
+    const p = document.createElementNS(NS, "polygon"); p.setAttribute("points", pts.join(" ")); g.appendChild(p);
+  });
+}
+function corners(bary) { // the corner you lean toward grows a little
+  const w = bary ? [bary[0], bary[1], 1 - bary[0] - bary[1]] : [1, 1, 1];
+  ["#cC", "#cK", "#cO"].forEach((id, i) => {
+    const el = $(id);
+    el.style.opacity = bary ? (.45 + .55 * Math.min(1, w[i] * 1.8)).toFixed(2) : 1;
+    el.style.fontSize = bary ? (46 + 14 * w[i]).toFixed(0) + "px" : "";
+  });
+}
+function ripple(bary) {
+  const [x, y] = toXY(bary), c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 30); c.setAttribute("class", "ripple"); c.setAttribute("stroke", "#1071B9");
+  svg.appendChild(c); setTimeout(() => c.remove(), 1200);
+}
+
+// a random id per phone so moving your dot replaces it
+let voter = localStorage.getItem("sg-voter");
+if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, ""); localStorage.setItem("sg-voter", voter); }
+const myTag = voter.slice(-6);
+
+let round = null, mine = null, placed = null, sent = false, shown = new Set();
+
+// ---------- geometry ----------
+const toXY = ([c, k]) => { const o = 1 - c - k; return [c * A[0] + k * B[0] + o * C[0], c * A[1] + k * B[1] + o * C[1]]; };
+function toBary(x, y) {
+  const d = (B[1] - C[1]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[1] - C[1]);
+  let c = ((B[1] - C[1]) * (x - C[0]) + (C[0] - B[0]) * (y - C[1])) / d;
+  let k = ((C[1] - A[1]) * (x - C[0]) + (A[0] - C[0]) * (y - C[1])) / d;
+  let o = 1 - c - k;
+  c = Math.max(0, c); k = Math.max(0, k); o = Math.max(0, o);
+  const s = c + k + o;
+  return [c / s, k / s];
+}
+function pct([c, k]) { // whole percentages that add up to 100
+  const raw = [c, k, 1 - c - k].map(v => v * 100), f = raw.map(Math.floor);
+  let left = 100 - f.reduce((a, b) => a + b, 0);
+  raw.map((v, i) => [v - f[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left-- > 0) f[i]++; });
+  return f;
+}
+function readout(el, bary) {
+  const [c, k, o] = pct(bary);
+  el.innerHTML = `<span style="color:#903F97">Connection ${c}%</span><span style="color:#1071B9">Clarity ${k}%</span><span style="color:#6BA51F">New Options ${o}%</span>`;
+}
+
+// ---------- placing your dot ----------
+function showMe(bary) {
+  const [x, y] = toXY(bary);
+  const g = $("#me");
+  g.setAttribute("transform", `translate(${x},${y})`);
+  g.setAttribute("opacity", "1");
+  $("#meTag").setAttribute("y", y < 220 ? 70 : -50);
+}
+function pointer(e) {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  placed = toBary(p.x, p.y);
+  showMe(placed); readout($("#readout"), placed); corners(placed);
+  $("#tapme").style.display = "none";
+  $("#send").disabled = !round?.open;
+}
+let dragging = false;
+svg.addEventListener("pointerdown", e => { if (!canPlace()) return; dragging = true; svg.setPointerCapture(e.pointerId); pointer(e); e.preventDefault(); });
+svg.addEventListener("pointermove", e => { if (dragging) pointer(e); });
+svg.addEventListener("pointerup", () => { dragging = false; });
+svg.addEventListener("pointercancel", () => { dragging = false; });
+const canPlace = () => !VIEW && !sent && round && round.open;
+
+$("#send").onclick = async () => {
+  if (!placed) return;
+  const b = $("#send"); b.disabled = true; b.textContent = "Adding…"; $("#err").textContent = "";
+  try {
+    const r = await fetch(API + "/sg/dot", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ round: round.id, voter, c: placed[0], k: placed[1], website: $("#website").value }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 409) { round = j.round; resetForRound(); throw new Error("The host just started a new round. Place your dot again."); }
+    if (r.status === 423) { round = j.round; setLive(); throw new Error("Plotting is paused right now."); }
+    if (!r.ok) throw new Error("That didn’t go through. Please try again.");
+    mine = placed; sent = true; ripple(mine);
+    localStorage.setItem("sg-" + round.id, JSON.stringify(mine));
+    doneMode(); poll(true);
+  } catch (err) { $("#err").textContent = err.message; }
+  b.textContent = "Add my dot"; b.disabled = !placed || !round?.open;
+};
+$("#move").onclick = () => { sent = false; placeMode(); };
+
+function placeMode() {
+  document.body.classList.remove("done");
+  $("#placeUi").hidden = false; $("#doneUi").hidden = true;
+  $("#title").textContent = mine ? "Move your dot." : "Place your dot.";
+  $("#hint").textContent = mine ? "Drag or tap a new spot, then save it. Your old dot gets replaced."
+    : "Think about your experience so far. Tap the spot on the triangle that matches the balance you felt.";
+  $("#send").textContent = mine ? "Save my new spot" : "Add my dot";
+  $("#count").hidden = true; $("#lean").hidden = true;
+  svg.classList.add("placing");
+  $("#dots").style.opacity = mine ? ".35" : "0"; $("#glow").style.opacity = mine ? ".2" : "0";
+}
+function doneMode() {
+  document.body.classList.add("done");
+  $("#placeUi").hidden = true; $("#doneUi").hidden = false;
+  $("#title").textContent = "Here’s the whole room.";
+  $("#hint").textContent = "Notice where the dots cluster and where they spread out. Then turn to someone and talk about why you put yours where you did.";
+  $("#count").hidden = false; $("#lean").hidden = false;
+  svg.classList.remove("placing");
+  $("#dots").style.opacity = "1"; $("#glow").style.opacity = "";
+  $("#tapme") && ($("#tapme").style.display = "none");
+  showMe(mine); readout($("#readout"), mine); corners(null);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function resetForRound() {
+  mine = JSON.parse(localStorage.getItem("sg-" + round.id) || "null");
+  sent = !!mine; placed = mine;
+  shown = new Set(); $("#dots").innerHTML = "";
+  if (!VIEW) {
+    if (mine) doneMode(); else { $("#me").setAttribute("opacity", "0"); $("#tapme").style.display = ""; $("#readout").innerHTML = ""; placeMode(); }
+  }
+}
+
+// ---------- everyone's dots ----------
+function draw(dots) {
+  const g = $("#dots"), seen = new Set(), frag = document.createDocumentFragment();
+  const big = dots.length > 250 ? 12 : dots.length > 100 ? 15 : 19;
+  for (const [c, k, tag] of dots) {
+    seen.add(tag);
+    if (!VIEW && tag === myTag) continue; // your own dot is drawn separately
+    let el = g.querySelector(`[data-t="${tag}"]`);
+    const [x, y] = toXY([c, k]);
+    if (!el) {
+      el = document.createElementNS(NS, "circle");
+      el.dataset.t = tag;
+      el.setAttribute("class", shown.size ? "dot new" : "dot");
+      const h = parseInt(tag, 36) || 0;
+      el.setAttribute("fill", COLORS[h % COLORS.length]);
+      el.setAttribute("fill-opacity", ".62");
+      el.setAttribute("stroke", "#fff"); el.setAttribute("stroke-width", "2");
+      frag.appendChild(el);
+    }
+    el.setAttribute("cx", x.toFixed(1)); el.setAttribute("cy", y.toFixed(1)); el.setAttribute("r", big);
+  }
+  g.appendChild(frag);
+  const glow = $("#glow"); // soft colour cloud where dots gather
+  glow.innerHTML = dots.length < 8 ? "" : dots.map(([c, k, tag]) => { const [x, y] = toXY([c, k]); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="34" fill="${COLORS[(parseInt(tag, 36) || 0) % COLORS.length]}" fill-opacity=".16"/>`; }).join("");
+  g.querySelectorAll("circle").forEach(el => { if (!seen.has(el.dataset.t)) el.remove(); });
+  shown = seen;
+  const n = dots.length + (!VIEW && mine && sent && !seen.has(myTag) ? 1 : 0);
+  $("#count").textContent = n === 1 ? "1 dot so far" : `${n.toLocaleString()} dots so far`;
+  if (dots.length) {
+    const m = dots.length, avg = [dots.reduce((a, d) => a + d[0], 0) / m, dots.reduce((a, d) => a + d[1], 0) / m];
+    const [c, k, o] = pct(avg);
+    $("#lean").textContent = `On average the room leans: Connection ${c}%, Clarity ${k}%, New Options ${o}%`;
+  } else $("#lean").textContent = "";
+}
+
+function setLive() {
+  const open = round && round.open && !PAST;
+  $("#live").classList.toggle("paused", !open);
+  $("#liveTxt").textContent = PAST ? `Past round: ${round?.label || ""}` : open ? `Live: ${round?.label && round.label !== "Round 1" ? round.label : "Spidergram"}` : "Plotting is paused";
+  if (!VIEW && !sent) $("#send").disabled = !placed || !open;
+}
+
+let timer, lastPoll = 0, quietSince = Date.now();
+async function poll(now) {
+  clearTimeout(timer);
+  try {
+    const r = await fetch(API + "/sg/state" + (PAST ? "?round=" + encodeURIComponent(PAST) : ""), { cache: "no-store" });
+    if (r.ok) {
+      const j = await r.json();
+      const changed = !round || (!PAST && j.round.id !== round.id);
+      round = j.round;
+      if (changed) resetForRound();
+      setLive();
+      draw(j.dots);
+      if (VIEW === "admin") adminStatus(j.dots.length);
+    }
+  } catch {}
+  // phones check every 6 seconds while the page is open (stop after 20 quiet minutes); the big screen every 3
+  if (PAST) return;
+  const wait = VIEW === "wall" || VIEW === "admin" ? 3000 : 6000;
+  if (VIEW || Date.now() - quietSince < 20 * 60e3) timer = setTimeout(poll, wait);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { quietSince = Date.now(); poll(); } else clearTimeout(timer); });
+["pointerdown", "scroll"].forEach(ev => addEventListener(ev, () => { const was = Date.now() - quietSince > 20 * 60e3; quietSince = Date.now(); if (was) poll(); }, { passive: true }));
+
+// ---------- views ----------
+if (VIEW === "wall") {
+  document.body.classList.add("wall");
+  $("#title").textContent = "Where are we right now?";
+  $("#hint").textContent = "Each dot is one person’s experience of connection, clarity, and new options.";
+  $("#placeUi").hidden = true; $("#tapme").remove();
+  $("#join").hidden = !!PAST; $("#count").hidden = false; $("#lean").hidden = false;
+} else if (VIEW === "admin") {
+  $("#title").textContent = "Spidergram admin";
+  $("#hint").textContent = "Start a fresh round any time. Past rounds are saved, not deleted.";
+  document.body.classList.add("admin");
+  $("#placeUi").hidden = true; $("#tapme").remove(); $("#adminUi").hidden = false;
+  $("#count").hidden = false; $("#lean").hidden = false;
+}
+
+// ---------- admin ----------
+let adminKey = localStorage.getItem("sg-admin") || "";
+async function admin(action, extra = {}) {
+  $("#aErr").textContent = "";
+  const r = await fetch(API + "/sg/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: adminKey, action, ...extra }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 403) { localStorage.removeItem("sg-admin"); $("#lock").hidden = false; $("#ctrl").hidden = true; throw new Error("That passcode didn’t work."); }
+  if (!r.ok) throw new Error("Something went wrong. Try again.");
+  localStorage.setItem("sg-admin", adminKey);
+  $("#lock").hidden = true; $("#ctrl").hidden = false;
+  showPast(j.state);
+  return j.state;
+}
+function showPast(state) {
+  round = state.current; setLive();
+  $("#pause").textContent = round.open ? "Pause plotting" : "Reopen plotting";
+  $("#past").innerHTML = state.past.length ? "<b>Past rounds</b> (saved):<br>" + state.past.map(p =>
+    `<a href="?view=wall&round=${p.id}" target="_blank">${p.label.replace(/</g, "&lt;")}</a> · ${p.count} dots · ${new Date(p.started).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`).join("<br>") : "";
+}
+function adminStatus(n) { if (round) $("#aStatus").textContent = `${round.label}: ${n} dots, ${round.open ? "open" : "paused"}`; }
+if (VIEW === "admin") {
+  $("#unlock").onclick = async () => { adminKey = $("#key").value.trim(); try { await admin("status"); } catch (e) { $("#aErr").textContent = e.message; } };
+  $("#key").onkeydown = e => { if (e.key === "Enter") $("#unlock").click(); };
+  $("#newRound").onclick = async () => {
+    if (!confirm("Start a new round? The triangle clears for everyone. This round is saved under Past rounds.")) return;
+    try { await admin("new", { label: $("#label").value.trim() }); $("#label").value = ""; poll(); } catch (e) { $("#aErr").textContent = e.message; }
+  };
+  $("#pause").onclick = async () => { try { await admin(round.open ? "pause" : "open"); poll(); } catch (e) { $("#aErr").textContent = e.message; } };
+  if (adminKey) admin("status").catch(() => {});
+}
+
+web();
+poll();
+</script>
+</body>
+</html>
