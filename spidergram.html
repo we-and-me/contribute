@@ -124,7 +124,7 @@ body.wall .tri svg{max-height:84vh}
       <h1 id="title">Place your dot.</h1>
       <p class="hint" id="hint">Think about your experience so far. Tap the spot on the triangle that matches the balance you felt.</p>
       <div class="legend">
-        <div><i style="background:var(--purple)"></i><span><b style="color:var(--purple)">Connection:</b> Are you deepening relationships with group members?</span></div>
+        <div><i style="background:var(--purple)"></i><span><b style="color:var(--purple)">Connection:</b> Are you deepening relationships with others in the group, and with yourself?</span></div>
         <div><i style="background:var(--blue)"></i><span><b style="color:var(--blue)">Clarity:</b> Are you gaining a clearer picture of our context and why it matters?</span></div>
         <div><i style="background:var(--green-text)"></i><span><b style="color:var(--green-text)">New Options:</b> Are you exploring new possibilities for next steps and the future?</span></div>
       </div>
@@ -149,14 +149,27 @@ body.wall .tri svg{max-height:84vh}
           </g>
           <circle cx="500" cy="576.3" r="9" fill="#3C3C3C" fill-opacity=".18"/>
           <text class="corner" id="cK" x="30" y="878" fill="#1071B9">Clarity</text>
+          <g aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+            <g transform="translate(252,44) scale(1.45)" stroke="#903F97" stroke-width="4"><!-- connection: two people -->
+              <circle cx="-13" cy="-16" r="9"/><circle cx="15" cy="-16" r="9"/>
+              <path d="M-32 14c0-14 8-20 19-20s19 6 19 20M-3 14c0-14 8-20 18-20s18 6 18 20"/>
+            </g>
+            <g transform="translate(52,730) scale(1.45)" stroke="#1071B9" stroke-width="4"><!-- clarity: a map with a dotted path to the next step -->
+              <path d="M-30-24l20 6 20-6 20 6v48l-20-6-20 6-20-6z"/><path d="M-10-18v48M10-24v48" stroke-width="3" opacity=".45"/>
+              <path d="M-22 16q8-14 16-6t18-12" stroke-dasharray="1 8" stroke-width="5"/><path d="M18-16l8 8M26-16l-8 8" stroke-width="4"/>
+            </g>
+            <g transform="translate(948,728) scale(1.45)" stroke="#6BA51F" stroke-width="4"><!-- new options: a light bulb -->
+              <path d="M-9 18v-6c0-6-13-10-13-25a22 22 0 0 1 44 0c0 15-13 19-13 25v6z"/><path d="M-9 24h18M-8 30h16"/><path d="M-4 36h8"/>
+            </g>
+          </g>
           <text class="corner" id="cO" x="970" y="878" text-anchor="end" fill="#6BA51F">New Options</text>
           <text class="tapme" id="tapme" x="500" y="640" text-anchor="middle">Tap to place your dot</text>
           <g id="dots"></g>
           <g id="me" opacity="0">
-            <circle class="pulse" r="34" fill="none" stroke="#1071B9" stroke-width="5"/>
-            <circle r="34" fill="#fff" stroke="#1071B9" stroke-width="6"/>
-            <circle r="20" fill="#1071B9"/>
-            <text id="meTag" y="-50" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="34" fill="#1071B9">You</text>
+            <circle class="pulse" r="30" fill="none" stroke="#F2A33A" stroke-width="5"/>
+            <circle r="28" fill="#fff" stroke="#F2A33A" stroke-width="6"/>
+            <circle r="15" fill="#3C3C3C"/>
+            <text id="meTag" y="-50" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="34" fill="#3C3C3C">You</text>
           </g>
         </svg>
       </div>
@@ -205,7 +218,7 @@ const params = new URLSearchParams(location.search);
 const VIEW = params.get("view") || "";
 const PAST = params.get("round") || "";
 const A = [500, 105], B = [92, 812], C = [908, 812];           // Connection, Clarity, New Options
-const COLORS = ["#903F97", "#1071B9", "#8CC640", "#58ABDC", "#F2A33A"];
+const DOT = "#3C3C3C"; // one neutral colour for every dot, so nobody reads meaning into dot colours (Nancy)
 const NS = "http://www.w3.org/2000/svg";
 const svg = $("#svg");
 function web() { // faint spider-web rings, a nod to the name
@@ -225,7 +238,7 @@ function corners(bary) { // the corner you lean toward grows a little
 }
 function ripple(bary) {
   const [x, y] = toXY(bary), c = document.createElementNS(NS, "circle");
-  c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 30); c.setAttribute("class", "ripple"); c.setAttribute("stroke", "#1071B9");
+  c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 30); c.setAttribute("class", "ripple"); c.setAttribute("stroke", "#F2A33A");
   svg.appendChild(c); setTimeout(() => c.remove(), 1200);
 }
 
@@ -313,7 +326,7 @@ function placeMode() {
 function doneMode() {
   document.body.classList.add("done");
   $("#placeUi").hidden = true; $("#doneUi").hidden = false;
-  $("#title").textContent = "Here’s the whole room.";
+  $("#title").textContent = "Where are we together?";
   $("#hint").textContent = "Notice where the dots cluster and where they spread out. Then turn to someone and talk about why you put yours where you did.";
   $("#count").hidden = false; $("#lean").hidden = false;
   svg.classList.remove("placing");
@@ -334,7 +347,7 @@ function resetForRound() {
 // ---------- everyone's dots ----------
 function draw(dots) {
   const g = $("#dots"), seen = new Set(), frag = document.createDocumentFragment();
-  const big = dots.length > 250 ? 12 : dots.length > 100 ? 15 : 19;
+  const big = dots.length > 200 ? 7 : dots.length > 80 ? 9 : dots.length > 25 ? 12 : 15; // small dots so 300+ people stay readable
   for (const [c, k, tag] of dots) {
     seen.add(tag);
     if (!VIEW && tag === myTag) continue; // your own dot is drawn separately
@@ -344,17 +357,16 @@ function draw(dots) {
       el = document.createElementNS(NS, "circle");
       el.dataset.t = tag;
       el.setAttribute("class", shown.size ? "dot new" : "dot");
-      const h = parseInt(tag, 36) || 0;
-      el.setAttribute("fill", COLORS[h % COLORS.length]);
-      el.setAttribute("fill-opacity", ".62");
-      el.setAttribute("stroke", "#fff"); el.setAttribute("stroke-width", "2");
+      el.setAttribute("fill", DOT);
+      el.setAttribute("fill-opacity", ".55");
+      el.setAttribute("stroke", "#fff"); el.setAttribute("stroke-width", "1.5");
       frag.appendChild(el);
     }
     el.setAttribute("cx", x.toFixed(1)); el.setAttribute("cy", y.toFixed(1)); el.setAttribute("r", big);
   }
   g.appendChild(frag);
   const glow = $("#glow"); // soft colour cloud where dots gather
-  glow.innerHTML = dots.length < 8 ? "" : dots.map(([c, k, tag]) => { const [x, y] = toXY([c, k]); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="34" fill="${COLORS[(parseInt(tag, 36) || 0) % COLORS.length]}" fill-opacity=".16"/>`; }).join("");
+  glow.innerHTML = dots.length < 8 ? "" : dots.map(([c, k]) => { const [x, y] = toXY([c, k]); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="30" fill="#3C3C3C" fill-opacity=".07"/>`; }).join("");
   g.querySelectorAll("circle").forEach(el => { if (!seen.has(el.dataset.t)) el.remove(); });
   shown = seen;
   const n = dots.length + (!VIEW && mine && sent && !seen.has(myTag) ? 1 : 0);
@@ -399,7 +411,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { qu
 // ---------- views ----------
 if (VIEW === "wall") {
   document.body.classList.add("wall");
-  $("#title").textContent = "Where are we right now?";
+  $("#title").textContent = "Where are we together?";
   $("#hint").textContent = "Each dot is one person’s experience of connection, clarity, and new options.";
   $("#placeUi").hidden = true; $("#tapme").remove();
   $("#join").hidden = !!PAST; $("#count").hidden = false; $("#lean").hidden = false;
