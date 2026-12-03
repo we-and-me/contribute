@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help define the Lab | We and Me</title>
+<meta name="description" content="A sanctuary, a sandbox, and a skills lab. You get to decide what those mean.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDF4FA">
+<link rel="icon" href="/assets/master-green-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"ITC Avant Garde Gothic Pro";src:url(/assets/avantgardebold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --blue:#1071B9;--blue-dark:#0d5f9c;--green:#8CC640;--green-text:#6BA51F;--purple:#903F97;--sky:#58ABDC;
+  --ink:#3C3C3C;--text:#4C4C50;--muted:#77777d;--line:#dfe6ee;
+  --pale-blue:#EDF4FA;--pale-green:#F6FAF0;--pale-purple:#F6F0F7;
+  --shadow:0 24px 60px -12px rgba(16,60,110,.22),0 2px 6px rgba(16,60,110,.06);
+  --head:"ITC Avant Garde Gothic Pro","Avant Garde",Figtree,system-ui,sans-serif;
+  --body:Figtree,system-ui,-apple-system,sans-serif;
+  --c:var(--blue);--pale:var(--pale-blue);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--body);color:var(--text);background:#fff;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  min-height:100dvh;display:flex;flex-direction:column;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(46vmax 36vmax at 0% 0%,rgba(88,171,220,.32),rgba(88,171,220,0) 70%),
+    radial-gradient(34vmax 28vmax at 100% 6%,rgba(140,198,64,.20),rgba(140,198,64,0) 70%),
+    radial-gradient(50vmax 40vmax at 100% 100%,rgba(144,63,151,.20),rgba(144,63,151,0) 70%),
+    radial-gradient(38vmax 30vmax at 0% 100%,rgba(16,113,185,.14),rgba(16,113,185,0) 70%),
+    #f7fafd;
+}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
+body:not([data-step="ask"]) #field{opacity:.18}
+body[data-step="wall"] #field{opacity:0}
+.wrap{
+  position:relative;z-index:1;flex:1;width:100%;max-width:560px;margin:0 auto;
+  padding:max(40px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+}
+body[data-step="wall"] .wrap{max-width:1180px}
+.step{display:none;flex:1;flex-direction:column;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+body[data-step="ask"] #ask,body[data-step="word"] #word,body[data-step="wall"] #wall{display:flex}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#ask{justify-content:center}
+
+.card{
+  background:rgba(255,255,255,.93);border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--shadow);
+  padding:30px 22px 24px;display:flex;flex-direction:column;
+  animation:cardIn .8s .15s cubic-bezier(.3,1.4,.5,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.label{
+  align-self:center;font-weight:700;font-size:14px;color:var(--blue);
+  background:#fff;border:1px solid #d3e5f3;border-radius:999px;padding:7px 14px;margin-bottom:20px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.label .dot{width:8px;height:8px;border-radius:50%;background:#e2483d;animation:live 1.8s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(226,72,61,.5)}70%{box-shadow:0 0 0 7px rgba(226,72,61,0)}100%{box-shadow:0 0 0 0 rgba(226,72,61,0)}}
+h1{
+  font-family:var(--head);font-weight:700;color:var(--ink);text-align:center;text-wrap:balance;
+  font-size:clamp(30px,8.2vw,46px);line-height:1.08;letter-spacing:-.01em;
+}
+.hint{text-wrap:balance;text-align:center;font-size:18px;line-height:1.5;margin:16px auto 0;max-width:32ch}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.word{font:700 17px/1 var(--body);color:#fff;border-radius:999px;padding:11px 18px;opacity:0;
+  animation:pop .55s cubic-bezier(.3,1.7,.5,1) forwards}
+.word:nth-child(1){background:var(--purple);animation-delay:.7s}
+.word:nth-child(2){background:var(--green-text);animation-delay:.85s}
+.word:nth-child(3){background:var(--blue);animation-delay:1s}
+@keyframes pop{from{opacity:0;transform:scale(.5) translateY(8px)}to{opacity:1;transform:none}}
+
+.btn{
+  font-family:var(--body);font-weight:700;font-size:18px;border-radius:16px;border:2px solid var(--c);
+  min-height:62px;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+  cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s,opacity .2s;text-decoration:none;
+  background:var(--c);color:#fff;box-shadow:0 10px 24px -10px rgba(16,60,110,.45);
+}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn[disabled]{opacity:.45;pointer-events:none}
+#start{margin-top:28px;animation:glow 1.8s 1.6s ease 2}
+@keyframes glow{0%,100%{box-shadow:0 10px 24px -10px rgba(16,113,185,.6),0 0 0 0 rgba(16,113,185,0)}50%{box-shadow:0 10px 24px -10px rgba(16,113,185,.6),0 0 0 7px rgba(16,113,185,.22)}}
+.fine{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin:16px auto 0;max-width:40ch;text-wrap:balance}
+
+/* one word at a time */
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d6dde6;transition:background .3s,width .3s}
+.dots i.on{width:26px;border-radius:6px;background:var(--c)}
+.dots i.past{background:var(--c);opacity:.45}
+.big-word{font:700 clamp(40px,11vw,60px)/1 var(--head);color:var(--c);text-align:center;letter-spacing:-.01em;margin-bottom:8px}
+.sub{text-align:center;font-size:16.5px;line-height:1.45;margin-bottom:24px;color:var(--muted)}
+.field{margin-bottom:16px}
+.field label{display:block;font:700 17px/1.35 var(--body);color:var(--ink);margin:0 0 8px 4px}
+textarea{
+  width:100%;font:400 18px/1.5 var(--body);color:var(--ink);background:#fff;resize:none;min-height:108px;
+  border:2px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+textarea:focus{border-color:var(--c);box-shadow:0 0 0 4px var(--pale)}
+textarea::placeholder{color:#a3a3aa}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.link{background:none;border:0;font:700 15px var(--body);color:var(--muted);padding:12px 6px;cursor:pointer}
+.err{color:#c0392b;font-size:15px;text-align:center;min-height:20px;margin-top:10px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .8s linear infinite;display:none}
+.sending .spin{display:block}.sending .lbl{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* the live wall */
+.wall-head{text-align:center;margin-bottom:26px}
+.wall-head h1{font-size:clamp(30px,6vw,46px)}
+.thanks{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--green-text);
+  background:var(--pale-green);border-radius:16px;padding:10px 16px;margin-bottom:16px;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both}
+.thanks svg{width:20px;height:20px;flex:none}
+body:not(.answered) .thanks{display:none}
+.wall-head .hint{max-width:46ch}
+.join{font:700 15px var(--body);color:var(--muted);margin-top:10px}
+.join b{color:var(--blue)}
+.count{font:700 15px var(--body);color:var(--muted);text-align:center;margin-top:12px}
+.tabs{display:none;gap:8px;justify-content:center;margin-bottom:16px}
+.tabs button{font:700 15px var(--body);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.col{background:rgba(255,255,255,.78);border:1px solid #fff;border-radius:24px;box-shadow:var(--shadow);padding:18px 16px 16px}
+.col h2{font:700 24px/1.1 var(--head);color:var(--c);margin:2px 4px 4px}
+.col .q{font-size:14px;color:var(--muted);margin:0 4px 14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border-radius:16px;border-left:5px solid var(--c);padding:12px 14px;box-shadow:0 2px 8px rgba(16,60,110,.06)}
+.item.new{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.item.mine{background:var(--pale)}
+.item p{font-size:16px;line-height:1.45;color:var(--ink)}
+.item p+p{margin-top:8px}
+.item small{display:block;font:700 12px var(--body);color:var(--c);margin-bottom:2px}
+.empty{font-size:15px;color:var(--muted);padding:6px 4px 4px}
+.again{align-self:center;margin-top:24px;background:none;border:0;font:700 16px var(--body);color:var(--blue);cursor:pointer;padding:10px;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(16,113,185,.3)}
+body:not(.answered) .again{display:none}
+
+footer{text-align:center;padding-top:26px}
+footer img{display:inline-block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+@media (max-width:899px){
+  .tabs{display:flex}
+  .cols{grid-template-columns:1fr}
+  .col{display:none}
+  .col.on{display:block}
+}
+@media (max-width:699px){
+  .card{padding:26px 20px 20px;border-radius:24px;background:rgba(255,255,255,.86)}
+  #ask h1{font-size:clamp(28px,8vw,36px)}
+  #ask .label{margin-bottom:14px;font-size:13px}
+  #ask .hint{font-size:16.5px;margin-top:12px}
+  .wrap{padding-top:max(28px,env(safe-area-inset-top))}
+}
+@media (min-width:700px){
+  .wrap{padding-top:7vh;padding-bottom:7vh}
+  body[data-step="wall"] .wrap{padding-top:5vh}
+  .card{padding:44px 44px 34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word{opacity:1}}
+</style>
+</head>
+<body data-step="ask">
+<canvas id="field" aria-hidden="true"></canvas>
+<main class="wrap">
+
+  <!-- 1. The invitation -->
+  <section class="step" id="ask" aria-labelledby="q">
+    <div class="card">
+      <div class="label"><span class="dot"></span><span>Live: Connectors Lab</span></div>
+      <h1 id="q">Help define the Lab.</h1>
+      <p class="hint">We want the Lab to be three things. You get to decide what they mean.</p>
+      <div class="words" aria-label="Sanctuary, Sandbox, Skills Lab"><span class="word">Sanctuary</span><span class="word">Sandbox</span><span class="word">Skills Lab</span></div>
+      <button class="btn" id="start" type="button">Let’s start
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <p class="fine">Three short screens. Answers are anonymous and show up on the live wall for everyone in the session.</p>
+    </div>
+  </section>
+
+  <!-- 2. One word at a time -->
+  <section class="step" id="word">
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
+    <div class="big-word" id="bigWord"></div>
+    <p class="sub">Finish the sentences. A few words is plenty.</p>
+    <div class="field"><label for="define" id="defineLabel"></label><textarea id="define" maxlength="1000"></textarea></div>
+    <div class="field"><label for="love" id="loveLabel"></label><textarea id="love" maxlength="1000"></textarea></div>
+    <button class="btn" id="next" type="button"><span class="lbl" id="nextLbl">Next</span><span class="spin"></span></button>
+    <p class="err" id="err"></p>
+    <div class="nav"><button class="link" id="back" type="button">Back</button><button class="link" id="skip" type="button">Skip this one</button></div>
+  </section>
+
+  <!-- 3. The live wall -->
+  <section class="step" id="wall">
+    <div class="wall-head">
+      <div class="thanks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Thank you. You’re on the wall.</span></div>
+      <h1>What the Lab means to us</h1>
+      <p class="hint">Answers appear here live as people share them.</p>
+      <p class="join" id="join">Add yours at <b>contribute.weand.me/sanctuary-sandbox-skillslab</b></p>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="cols" id="cols"></div>
+    <button class="again" id="again" type="button">Add another answer</button>
+  </section>
+
+  <footer><img src="/assets/url-blue.png" alt="www.weand.me" width="176" height="22"></footer>
+  <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+</main>
+
+<script>
+/* contribute.weand.me, Connectors Lab session (Nov 25, 2026).
+   The earlier "How did you get booked?" page lives on at /booked-2027.html.
+   Moved Dec 3, 2026 to contribute.weand.me/sanctuary-sandbox-skillslab   Live wall: add ?view=wall   Test run (not kept): ?p=test */
+const PROMPT = "lab-spaces";
+const WORDS = [
+  { key: "sanctuary", name: "Sanctuary", color: "#903F97", pale: "#F6F0F7",
+    define: "A sanctuary is a space where…", love: "What I love most about a space like that…",
+    hold1: "I can exhale and be fully myself", hold2: "Nobody needs me to perform" },
+  { key: "sandbox", name: "Sandbox", color: "#6BA51F", pale: "#F6FAF0",
+    define: "A sandbox is a space where…", love: "What I love most about a space like that…",
+    hold1: "I can try something half-baked", hold2: "Mistakes turn into the fun part" },
+  { key: "skills", name: "Skills Lab", color: "#1071B9", pale: "#EDF4FA",
+    define: "A skills lab is a space where…", love: "What I love most about a space like that…",
+    hold1: "I practice the thing until it’s mine", hold2: "I leave with something I’ll use next week" },
+];
+const API = "https://contribute-api.weand.me/submit";
+const WALL = API.replace(/submit$/, "wall");
+
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const promptId = params.get("p") === "test" ? "test" : PROMPT;
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const go = step => { document.body.dataset.step = step; window.scrollTo(0, 0); dispatchEvent(new Event("stepchange")); };
+const setColor = w => { document.body.style.setProperty("--c", w.color); document.body.style.setProperty("--pale", w.pale); };
+
+/* ---------- answers, kept as drafts so a refresh loses nothing ---------- */
+const store = "lab-draft-" + promptId;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(store) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(store, JSON.stringify(answers)); } catch (e) {} };
+
+let at = 0;
+function show(i) {
+  at = i;
+  const w = WORDS[i];
+  setColor(w);
+  $("#bigWord").textContent = w.name;
+  $("#defineLabel").textContent = w.define;
+  $("#loveLabel").textContent = w.love;
+  $("#define").placeholder = w.hold1;
+  $("#love").placeholder = w.hold2;
+  $("#define").value = answers[w.key + "-define"] || "";
+  $("#love").value = answers[w.key + "-love"] || "";
+  [...$("#dots").children].forEach((d, k) => d.className = k === i ? "on" : k < i ? "past" : "");
+  $("#nextLbl").textContent = i === WORDS.length - 1 ? "Add mine to the wall" : "Next";
+  $("#skip").textContent = i === WORDS.length - 1 ? "Skip and see the wall" : "Skip this one";
+  $("#err").textContent = "";
+  go("word");
+}
+["define", "love"].forEach(f => $("#" + f).addEventListener("input", e => { answers[WORDS[at].key + "-" + f] = e.target.value; save(); }));
+
+$("#start").onclick = () => show(0);
+$("#back").onclick = () => at ? show(at - 1) : go("ask");
+$("#next").onclick = () => at < WORDS.length - 1 ? show(at + 1) : send();
+$("#skip").onclick = () => {
+  answers[WORDS[at].key + "-define"] = answers[WORDS[at].key + "-love"] = "";
+  save();
+  at < WORDS.length - 1 ? show(at + 1) : send();
+};
+
+/* ---------- sending: one record with all six short answers ---------- */
+async function send() {
+  const fields = {};
+  for (const [k, v] of Object.entries(answers)) if (v && v.trim()) fields[k] = v.trim();
+  if (!Object.keys(fields).length) return openWall(false);
+  // a readable version for the export spreadsheet
+  const text = WORDS.map(w => {
+    const d = fields[w.key + "-define"], l = fields[w.key + "-love"];
+    return d || l ? w.name + ": " + [d && w.define.replace("…", " " + d), l && "Loves: " + l].filter(Boolean).join(" / ") : "";
+  }).filter(Boolean).join("\n");
+  const btn = $("#next");
+  btn.classList.add("sending"); btn.disabled = true; $("#err").textContent = "";
+  let ok = false;
+  for (let attempt = 0; attempt < 4 && !ok; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 800 * 2 ** attempt + Math.random() * 600));
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: promptId, text, fields, website: $("#website").value }) });
+      ok = r.ok;
+    } catch (e) {}
+  }
+  btn.classList.remove("sending"); btn.disabled = false;
+  if (!ok) { $("#err").textContent = "That didn’t go through. Your answers are still here, tap again."; return; }
+  mine = fields;
+  answers = {}; save();
+  openWall(true);
+}
+
+/* ---------- the live wall ---------- */
+let mine = null, seen = new Set(), first = true, tab = 0, timer;
+$("#cols").innerHTML = WORDS.map((w, i) =>
+  '<div class="col' + (i ? "" : " on") + '" style="--c:' + w.color + ';--pale:' + w.pale + '"><h2>' + w.name +
+  '</h2><p class="q">' + esc(w.define) + '</p><div class="list" id="list-' + w.key + '"><p class="empty">Waiting for the first answer…</p></div></div>').join("");
+$("#tabs").innerHTML = WORDS.map((w, i) =>
+  '<button role="tab" type="button" aria-selected="' + !i + '" style="--c:' + w.color + '">' + w.name + "</button>").join("");
+[...$("#tabs").children].forEach((b, i) => b.onclick = () => {
+  tab = i;
+  [...$("#tabs").children].forEach((x, k) => x.setAttribute("aria-selected", k === i));
+  [...$("#cols").children].forEach((c, k) => c.classList.toggle("on", k === i));
+});
+
+function card(w, f, isNew, isMine) {
+  const d = f[w.key + "-define"], l = f[w.key + "-love"];
+  if (!d && !l) return "";
+  return '<div class="item' + (isNew ? " new" : "") + (isMine ? " mine" : "") + '">' + (isMine ? "<small>Yours</small>" : "") +
+    (d ? "<p>…" + esc(d) + "</p>" : "") + (l ? "<p><b>Loves:</b> " + esc(l) + "</p>" : "") + "</div>";
+}
+
+async function refresh() {
+  try {
+    const r = await fetch(WALL + "?p=" + promptId, { cache: "no-store" });
+    const { items } = await r.json();
+    items.sort((a, b) => a.at < b.at ? 1 : -1); // newest first
+    let fresh = 0;
+    WORDS.forEach(w => {
+      const html = items.map(it => card(w, it.fields, !first && !seen.has(it.id), mine && JSON.stringify(it.fields) === JSON.stringify(mine))).join("");
+      $("#list-" + w.key).innerHTML = html || '<p class="empty">Waiting for the first answer…</p>';
+    });
+    items.forEach(it => { if (!seen.has(it.id)) fresh++; seen.add(it.id); });
+    const n = items.length;
+    $("#count").textContent = n ? n + (n === 1 ? " person has" : " people have") + " added to the wall" : "";
+    first = false;
+  } catch (e) {}
+}
+function openWall(answered) {
+  document.body.classList.toggle("answered", answered);
+  setColor(WORDS[tab]);
+  go("wall");
+  refresh();
+  clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden) refresh(); }, 5000);
+}
+$("#again").onclick = () => { clearInterval(timer); show(0); };
+if (params.get("view") === "wall") openWall(false);
+else $("#join").style.display = "none";
+
+/* ---------- the floating room: speech bubbles with simple physics ----------
+   They fade in, drift, bump into each other, scatter away from a finger or cursor,
+   and jiggle when tapped. On wide screens they bounce off the card; on phones there
+   isn't room, so they float behind the frosted card instead. If the device asks for
+   reduced motion (a common Windows, Mac and iPhone setting), they sit still. */
+(function field() { try {
+  const cv = $("#field"), ctx = cv.getContext("2d"), card = $(".card"), url = $("footer img");
+  const SHAPE = new Path2D("M50 4C24 4 4 20 4 40c0 11 6 21 16 28l-5 18 21-11c4 1 9 2 14 2 26 0 46-16 46-37S76 4 50 4z");
+  const COLORS = ["#1071B9", "#8CC640", "#903F97", "#58ABDC", "#8CC640", "#58ABDC"];
+  let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, dpr, bubbles = [], box = null, boxes = [], ptr = { x: -999, y: -999 }, last = performance.now();
+
+  function size() {
+    W = innerWidth; H = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2400000 / (W * H))); // keep the canvas under ~2.4M pixels
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function measure() {
+    const r = card.getBoundingClientRect();
+    box = document.body.dataset.step === "ask" && r.width && W >= 700 ? { l: r.left - 6, t: r.top - 6, r: r.right + 6, b: r.bottom + 6 } : null;
+    const u = url.getBoundingClientRect();
+    boxes = [box, u.width && { l: u.left - 10, t: u.top - 10, r: u.right + 10, b: u.bottom + 10 }].filter(Boolean);
+  }
+  function spawn() {
+    const n = Math.round(Math.min(26, Math.max(12, W * H / 26000))), k = Math.min(1, Math.max(.72, W / 700));
+    measure();
+    bubbles = Array.from({ length: n }, (_, i) => {
+      const r = (i < 3 ? 30 + Math.random() * 12 : 11 + Math.random() * 18) * k;
+      const a = Math.random() * Math.PI * 2, sp = 1.6 + Math.random() * 1.8;
+      // fade in at a calm spot spread around the screen, never under the card or the URL
+      let x, y, tries = 0;
+      do { x = r + Math.random() * (W - 2 * r); y = r + Math.random() * (H - 2 * r); }
+      while (tries++ < 40 && boxes.some(o => x > o.l - r && x < o.r + r && y > o.t - r && y < o.b + r));
+      return {
+        x, y, r,
+        vx: Math.cos(a) * sp * .4, vy: Math.sin(a) * sp * .4,
+        c: COLORS[i % COLORS.length], tilt: (Math.random() - .5) * .5, flip: Math.random() < .35,
+        dots: Math.random() < .3, seed: Math.random() * 1000, delay: 200 + i * 110, born: performance.now(), squish: 0,
+      };
+    });
+    if (still) bubbles.forEach(b => { b.vx = b.vy = 0; b.delay = 0; b.born = -1e9; }); // fully grown, no fade-in
+  }
+
+  function step(dt, now) {
+    for (const b of bubbles) {
+      if (now - b.born < b.delay) continue;
+      // gentle wander so the room never goes still
+      const t = now / 1000 + b.seed;
+      b.vx += Math.cos(t * .5) * .006 * dt; b.vy += Math.sin(t * .6) * .006 * dt;
+      // scatter away from the finger or cursor
+      const dx = b.x - ptr.x, dy = b.y - ptr.y, d = Math.hypot(dx, dy), reach = 110 + b.r;
+      if (d < reach && d > 0) { const f = (1 - d / reach) * .5 * dt; b.vx += dx / d * f; b.vy += dy / d * f; }
+      // drag settles the burst into a slow float
+      const drag = Math.pow(.985, dt);
+      b.vx *= drag; b.vy *= drag;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      // walls
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * .8; }
+      if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * .8; }
+      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * .8; }
+      if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy) * .8; }
+      // the card and the URL are solid: bounce off their edges
+      for (const box of boxes) {
+        const px = Math.max(box.l, Math.min(b.x, box.r)), py = Math.max(box.t, Math.min(b.y, box.b));
+        let nx = b.x - px, ny = b.y - py, nd = Math.hypot(nx, ny);
+        if (nd < b.r) {
+          if (nd === 0) { // centre is inside the card (only during the burst): push out the nearest side
+            const out = [[b.x - box.l, -1, 0], [box.r - b.x, 1, 0], [b.y - box.t, 0, -1], [box.b - b.y, 0, 1]].sort((p, q) => p[0] - q[0])[0];
+            nx = out[1]; ny = out[2]; nd = 1;
+            b.x = out[1] ? (out[1] < 0 ? box.l - b.r : box.r + b.r) : b.x;
+            b.y = out[2] ? (out[2] < 0 ? box.t - b.r : box.b + b.r) : b.y;
+          } else {
+            nx /= nd; ny /= nd; b.x = px + nx * b.r; b.y = py + ny * b.r;
+          }
+          const vn = b.vx * nx + b.vy * ny;
+          if (vn < 0) { b.vx -= 1.8 * vn * nx; b.vy -= 1.8 * vn * ny; }
+        }
+      }
+      b.squish *= Math.pow(.9, dt);
+    }
+    // bubbles bump into each other
+    for (let i = 0; i < bubbles.length; i++) for (let j = i + 1; j < bubbles.length; j++) {
+      const a = bubbles[i], c = bubbles[j], dx = c.x - a.x, dy = c.y - a.y, min = (a.r + c.r) * .92, d = Math.hypot(dx, dy);
+      if (d >= min || d === 0) continue;
+      const nx = dx / d, ny = dy / d, push = (min - d) / 2;
+      a.x -= nx * push; a.y -= ny * push; c.x += nx * push; c.y += ny * push;
+      const rel = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+      if (rel < 0) { const k = rel * .9; a.vx += k * nx; a.vy += k * ny; c.vx -= k * nx; c.vy -= k * ny; }
+    }
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    for (const b of bubbles) {
+      const age = now - b.born - b.delay;
+      if (age < 0) continue;
+      const grow = Math.min(1, age / 700), pop = grow < 1 ? 1 - Math.pow(1 - grow, 3) : 1;
+      const wob = still ? 0 : Math.sin(now / 1400 + b.seed) * .05, s = (b.r * 2 / 100) * pop;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.tilt + wob);
+      ctx.scale(s * (b.flip ? -1 : 1) * (1 + b.squish), s * (1 - b.squish * .7));
+      ctx.translate(-50, -42);
+      ctx.globalAlpha = .9;
+      ctx.fillStyle = b.c;
+      ctx.fill(SHAPE);
+      if (b.dots) { // "someone is typing..."
+        ctx.fillStyle = "#fff";
+        for (let k = 0; k < 3; k++) {
+          const lift = still ? 0 : Math.max(0, Math.sin(now / 160 - k * .9 + b.seed)) * 4;
+          ctx.beginPath(); ctx.arc(32 + k * 18, 41 - lift, 6, 0, 7); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  // Safety valve: if this device can't keep up (slow graphics, power saving), thin the room, then hold it still.
+  let frames = 0, slow = 0, frame = 0;
+  function loop(now) {
+    const ms = now - last; last = now;
+    const dt = Math.min(6, ms / 16.7); // speed follows the clock, so a slow device is choppier, not slower
+    if (!document.hidden && document.body.dataset.step !== "done") {
+      if (frame++ % 20 === 0) measure();
+      step(dt, now); draw(now);
+      const lastIn = bubbles[bubbles.length - 1];
+      if (ms < 500 && now - lastIn.born - lastIn.delay > 800) { // judge only once every bubble is in
+        frames++; if (ms > 34) slow++;                                  // slower than ~30 frames a second
+        if (frames === 90 && slow > 45) {
+          if (bubbles.length > 8) { bubbles = bubbles.slice(0, 8); frames = slow = 0; }
+          else { bubbles.forEach(b => { b.vx = b.vy = 0; }); still = true; draw(now); return; }
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  const setPtr = e => { ptr.x = e.clientX; ptr.y = e.clientY; };
+  addEventListener("pointermove", setPtr, { passive: true });
+  addEventListener("pointerleave", () => { ptr.x = ptr.y = -999; });
+  addEventListener("pointerup", e => { if (e.pointerType !== "mouse") { ptr.x = ptr.y = -999; } });
+  addEventListener("pointerdown", e => {
+    setPtr(e);
+    for (const b of bubbles) if (Math.hypot(b.x - e.clientX, b.y - e.clientY) < b.r + 8) { // tap a bubble: it jiggles and hops
+      b.squish = .35; b.vy -= 6; b.vx += (Math.random() - .5) * 6;
+    }
+  }, { passive: true });
+  addEventListener("resize", () => { size(); measure(); if (still) draw(performance.now()); });
+  addEventListener("stepchange", () => setTimeout(measure, 50));
+
+  size(); spawn();
+  if (still) { // let them nudge apart out of sight, then hold still
+    for (let i = 0; i < 240; i++) step(1, i * 16.7);
+    bubbles.forEach(b => { b.vx = b.vy = 0; });
+    draw(performance.now());
+  } else requestAnimationFrame(loop);
+} catch (e) { /* the bubbles are decoration: never let them break the page */ } })();
+</script>
+</body>
+</html>

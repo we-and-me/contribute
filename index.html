@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Help define the Lab | We and Me</title>
-<meta name="description" content="A sanctuary, a sandbox, and a skills lab. You get to decide what those mean.">
+<title>The “so that” machine | We and Me</title>
+<meta name="description" content="Take any sentence from your training. Add two words. Give people a reason to lean in.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EDF4FA">
 <link rel="icon" href="/assets/master-green-sm.png">
@@ -14,7 +14,7 @@
 <style>
 @font-face{font-family:"ITC Avant Garde Gothic Pro";src:url(/assets/avantgardebold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --blue:#1071B9;--blue-dark:#0d5f9c;--green:#8CC640;--green-text:#6BA51F;--purple:#903F97;--sky:#58ABDC;
+  --blue:#1071B9;--green:#8CC640;--green-text:#6BA51F;--purple:#903F97;--sky:#58ABDC;
   --ink:#3C3C3C;--text:#4C4C50;--muted:#77777d;--line:#dfe6ee;
   --pale-blue:#EDF4FA;--pale-green:#F6FAF0;--pale-purple:#F6F0F7;
   --shadow:0 24px 60px -12px rgba(16,60,110,.22),0 2px 6px rgba(16,60,110,.06);
@@ -45,9 +45,9 @@ body[data-step="wall"] #field{opacity:0}
   padding:max(40px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));
   display:flex;flex-direction:column;
 }
-body[data-step="wall"] .wrap{max-width:1180px}
+body[data-step="wall"] .wrap{max-width:1240px}
 .step{display:none;flex:1;flex-direction:column;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
-body[data-step="ask"] #ask,body[data-step="word"] #word,body[data-step="wall"] #wall{display:flex}
+body[data-step="ask"] #ask,body[data-step="build"] #build,body[data-step="wall"] #wall{display:flex}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #ask{justify-content:center}
 
@@ -68,43 +68,67 @@ h1{
   font-family:var(--head);font-weight:700;color:var(--ink);text-align:center;text-wrap:balance;
   font-size:clamp(30px,8.2vw,46px);line-height:1.08;letter-spacing:-.01em;
 }
+h1 em,.st{font-style:normal;color:var(--c)}
+h1 em{white-space:nowrap}
 .hint{text-wrap:balance;text-align:center;font-size:18px;line-height:1.5;margin:16px auto 0;max-width:32ch}
-.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-.word{font:700 17px/1 var(--body);color:#fff;border-radius:999px;padding:11px 18px;opacity:0;
-  animation:pop .55s cubic-bezier(.3,1.7,.5,1) forwards}
-.word:nth-child(1){background:var(--purple);animation-delay:.7s}
-.word:nth-child(2){background:var(--green-text);animation-delay:.85s}
-.word:nth-child(3){background:var(--blue);animation-delay:1s}
-@keyframes pop{from{opacity:0;transform:scale(.5) translateY(8px)}to{opacity:1;transform:none}}
+
+/* the before and after example on the first screen */
+.demo{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.demo div{border-radius:16px;padding:13px 16px;font-size:17px;line-height:1.4;color:var(--ink);opacity:0;animation:pop .55s cubic-bezier(.3,1.5,.5,1) forwards}
+.demo small{display:block;font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.demo .before{background:#f1f3f6;color:var(--muted);animation-delay:.7s}
+.demo .before small{color:#9a9aa1}
+.demo .after{background:var(--pale-blue);border-left:5px solid var(--blue);animation-delay:1.5s}
+.demo .after small{color:var(--blue)}
+.demo b{color:var(--blue)}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(8px)}to{opacity:1;transform:none}}
 
 .btn{
   font-family:var(--body);font-weight:700;font-size:18px;border-radius:16px;border:2px solid var(--c);
   min-height:62px;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
-  cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s,opacity .2s;text-decoration:none;
+  cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s,opacity .2s,border-color .2s;text-decoration:none;
   background:var(--c);color:#fff;box-shadow:0 10px 24px -10px rgba(16,60,110,.45);
 }
 .btn:active{transform:scale(.98)}
 .btn svg{width:22px;height:22px;flex:none}
 .btn[disabled]{opacity:.45;pointer-events:none}
-#start{margin-top:28px;animation:glow 1.8s 1.6s ease 2}
-@keyframes glow{0%,100%{box-shadow:0 10px 24px -10px rgba(16,113,185,.6),0 0 0 0 rgba(16,113,185,0)}50%{box-shadow:0 10px 24px -10px rgba(16,113,185,.6),0 0 0 7px rgba(16,113,185,.22)}}
-.fine{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin:16px auto 0;max-width:40ch;text-wrap:balance}
+#start{margin-top:24px}
+.quote{text-align:center;margin:20px auto 0;font-size:16px;line-height:1.4;color:var(--ink);max-width:34ch;text-wrap:balance}
+.quote q{font-weight:700;quotes:"“" "”"}
+.quote span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.fine{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin:14px auto 0;max-width:40ch;text-wrap:balance}
 
-/* one word at a time */
-.dots{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#d6dde6;transition:background .3s,width .3s}
-.dots i.on{width:26px;border-radius:6px;background:var(--c)}
-.dots i.past{background:var(--c);opacity:.45}
-.big-word{font:700 clamp(40px,11vw,60px)/1 var(--head);color:var(--c);text-align:center;letter-spacing:-.01em;margin-bottom:8px}
-.sub{text-align:center;font-size:16.5px;line-height:1.45;margin-bottom:24px;color:var(--muted)}
-.field{margin-bottom:16px}
-.field label{display:block;font:700 17px/1.35 var(--body);color:var(--ink);margin:0 0 8px 4px}
+/* the builder */
+.num{font:700 13px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin:0 0 6px 4px;transition:color .2s}
+.field{margin-bottom:20px}
+.field label,.field .q{display:block;font:700 18px/1.35 var(--body);color:var(--ink);margin:0 0 8px 4px}
 textarea{
-  width:100%;font:400 18px/1.5 var(--body);color:var(--ink);background:#fff;resize:none;min-height:108px;
+  width:100%;font:400 18px/1.5 var(--body);color:var(--ink);background:#fff;resize:none;min-height:84px;
   border:2px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s;
 }
 textarea:focus{border-color:var(--c);box-shadow:0 0 0 4px var(--pale)}
 textarea::placeholder{color:#a3a3aa}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{
+  font:700 17px var(--body);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;min-height:56px;
+  display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .12s,background .2s,color .2s,border-color .2s;
+}
+.chip svg{width:21px;height:21px;flex:none;color:var(--k)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:#fff;animation:bump .35s cubic-bezier(.3,1.8,.5,1)}
+.chip[aria-pressed="true"] svg{color:#fff}
+@keyframes bump{50%{transform:scale(1.06)}}
+.sothat{display:flex;align-items:flex-start;gap:0;border:2px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.sothat:focus-within{border-color:var(--c);box-shadow:0 0 0 4px var(--pale)}
+.sothat b{font:700 18px/1.5 var(--body);color:var(--c);padding:14px 0 14px 16px;white-space:nowrap;transition:color .2s}
+.sothat textarea{border:0;box-shadow:none!important;background:none;padding-left:7px;min-height:84px}
+.out{
+  background:#fff;border-radius:18px;border-left:6px solid var(--c);padding:15px 17px;margin-bottom:16px;
+  box-shadow:0 2px 10px rgba(16,60,110,.08);transition:border-color .2s;
+}
+.out small{display:block;font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.out p{font:500 19px/1.4 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.out p.blank{color:#a3a3aa;font-weight:400;font-size:16.5px}
 .nav{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
 .link{background:none;border:0;font:700 15px var(--body);color:var(--muted);padding:12px 6px;cursor:pointer}
 .err{color:#c0392b;font-size:15px;text-align:center;min-height:20px;margin-top:10px}
@@ -113,45 +137,38 @@ textarea::placeholder{color:#a3a3aa}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* the live wall */
-.wall-head{text-align:center;margin-bottom:26px}
-.wall-head h1{font-size:clamp(30px,6vw,46px)}
+.wall-head{text-align:center;margin-bottom:24px}
+.wall-head h1{font-size:clamp(30px,6vw,50px)}
 .thanks{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--green-text);
   background:var(--pale-green);border-radius:16px;padding:10px 16px;margin-bottom:16px;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both}
 .thanks svg{width:20px;height:20px;flex:none}
 body:not(.answered) .thanks{display:none}
 .wall-head .hint{max-width:46ch}
-.join{font:700 15px var(--body);color:var(--muted);margin-top:10px}
+.join{font:700 17px var(--body);color:var(--muted);margin-top:10px}
 .join b{color:var(--blue)}
-.count{font:700 15px var(--body);color:var(--muted);text-align:center;margin-top:12px}
-.tabs{display:none;gap:8px;justify-content:center;margin-bottom:16px}
-.tabs button{font:700 15px var(--body);border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
-.col{background:rgba(255,255,255,.78);border:1px solid #fff;border-radius:24px;box-shadow:var(--shadow);padding:18px 16px 16px}
-.col h2{font:700 24px/1.1 var(--head);color:var(--c);margin:2px 4px 4px}
-.col .q{font-size:14px;color:var(--muted);margin:0 4px 14px}
-.list{display:flex;flex-direction:column;gap:10px}
-.item{background:#fff;border-radius:16px;border-left:5px solid var(--c);padding:12px 14px;box-shadow:0 2px 8px rgba(16,60,110,.06)}
-.item.new{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
-.item.mine{background:var(--pale)}
-.item p{font-size:16px;line-height:1.45;color:var(--ink)}
-.item p+p{margin-top:8px}
-.item small{display:block;font:700 12px var(--body);color:var(--c);margin-bottom:2px}
-.empty{font-size:15px;color:var(--muted);padding:6px 4px 4px}
-.again{align-self:center;margin-top:24px;background:none;border:0;font:700 16px var(--body);color:var(--blue);cursor:pointer;padding:10px;
+.count{font:700 15px var(--body);color:var(--muted);text-align:center;margin-top:10px}
+.tally{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.tally span{font:700 14px var(--body);color:#fff;background:var(--k);border-radius:999px;padding:7px 13px}
+.grid{columns:3 320px;column-gap:18px}
+.item{
+  break-inside:avoid;background:#fff;border-radius:18px;border-left:6px solid var(--k);padding:15px 17px;margin:0 0 16px;
+  box-shadow:0 2px 10px rgba(16,60,110,.08);
+}
+.item.new{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.item.mine{box-shadow:0 0 0 3px var(--k),0 2px 10px rgba(16,60,110,.08)}
+.item p{font:500 19px/1.42 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.item b{color:var(--k)}
+.item small{display:inline-block;font:700 12px var(--body);letter-spacing:.03em;color:var(--k);margin-top:8px}
+.empty{font-size:17px;color:var(--muted);text-align:center;padding:20px 4px}
+.again{align-self:center;margin-top:18px;background:none;border:0;font:700 16px var(--body);color:var(--blue);cursor:pointer;padding:10px;
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(16,113,185,.3)}
-body:not(.answered) .again{display:none}
+body.wallonly .again{display:none}
+body.wallonly .item p{font-size:clamp(19px,1.7vw,25px)}
 
 footer{text-align:center;padding-top:26px}
 footer img{display:inline-block}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
-@media (max-width:899px){
-  .tabs{display:flex}
-  .cols{grid-template-columns:1fr}
-  .col{display:none}
-  .col.on{display:block}
-}
 @media (max-width:699px){
   .card{padding:26px 20px 20px;border-radius:24px;background:rgba(255,255,255,.86)}
   #ask h1{font-size:clamp(28px,8vw,36px)}
@@ -164,7 +181,7 @@ footer img{display:inline-block}
   body[data-step="wall"] .wrap{padding-top:5vh}
   .card{padding:44px 44px 34px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.demo div{opacity:1}}
 </style>
 </head>
 <body data-step="ask">
@@ -174,40 +191,55 @@ footer img{display:inline-block}
   <!-- 1. The invitation -->
   <section class="step" id="ask" aria-labelledby="q">
     <div class="card">
-      <div class="label"><span class="dot"></span><span>Live: Connectors Lab</span></div>
-      <h1 id="q">Help define the Lab.</h1>
-      <p class="hint">We want the Lab to be three things. You get to decide what they mean.</p>
-      <div class="words" aria-label="Sanctuary, Sandbox, Skills Lab"><span class="word">Sanctuary</span><span class="word">Sandbox</span><span class="word">Skills Lab</span></div>
-      <button class="btn" id="start" type="button">Let’s start
+      <div class="label"><span class="dot"></span><span>Live: The Contribution Method</span></div>
+      <h1 id="q">The <em>“so that”</em> machine</h1>
+      <p class="hint">Take any sentence from your training. Add two words. Give people a reason to lean in.</p>
+      <div class="demo" aria-label="Example">
+        <div class="before"><small>Before</small>Today we’re covering how to give direct feedback.</div>
+        <div class="after"><small>After</small>Today we’re covering how to give direct feedback <b>so that</b> the hard conversations in your shop take five minutes, not five weeks.</div>
+      </div>
+      <button class="btn" id="start" type="button">Build yours
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-      <p class="fine">Three short screens. Answers are anonymous and show up on the live wall for everyone in the session.</p>
+      <p class="quote"><q>Meet for purpose, not for time.</q><span>Priya Parker</span></p>
+      <p class="fine">One short screen. Answers are anonymous and show up on the live wall for everyone in the session.</p>
     </div>
   </section>
 
-  <!-- 2. One word at a time -->
-  <section class="step" id="word">
-    <div class="dots" id="dots"><i></i><i></i><i></i></div>
-    <div class="big-word" id="bigWord"></div>
-    <p class="sub">Finish the sentences. A few words is plenty.</p>
-    <div class="field"><label for="define" id="defineLabel"></label><textarea id="define" maxlength="1000"></textarea></div>
-    <div class="field"><label for="love" id="loveLabel"></label><textarea id="love" maxlength="1000"></textarea></div>
-    <button class="btn" id="next" type="button"><span class="lbl" id="nextLbl">Next</span><span class="spin"></span></button>
+  <!-- 2. The builder -->
+  <section class="step" id="build">
+    <div class="field">
+      <p class="num">Step 1</p>
+      <label for="askText">Type a sentence you say in a training you lead. How you open, or how you introduce a topic.</label>
+      <textarea id="askText" maxlength="300" placeholder="Today we’re going to walk through the inspection checklist"></textarea>
+    </div>
+    <div class="field">
+      <p class="num">Step 2</p>
+      <p class="q" id="curQ">Which currency does your group care about most?</p>
+      <div class="chips" id="chips" role="group" aria-labelledby="curQ"></div>
+    </div>
+    <div class="field">
+      <p class="num">Step 3</p>
+      <label for="soText">Now finish the sentence.</label>
+      <div class="sothat"><b>so that</b><textarea id="soText" maxlength="400"></textarea></div>
+    </div>
+    <div class="out" aria-live="polite"><small>Your new sentence</small><p id="outText" class="blank"></p></div>
+    <button class="btn" id="send" type="button"><span class="lbl">Add mine to the wall</span><span class="spin"></span></button>
     <p class="err" id="err"></p>
-    <div class="nav"><button class="link" id="back" type="button">Back</button><button class="link" id="skip" type="button">Skip this one</button></div>
+    <div class="nav"><button class="link" id="back" type="button">Back</button><button class="link" id="skip" type="button">Just show me the wall</button></div>
   </section>
 
   <!-- 3. The live wall -->
   <section class="step" id="wall">
     <div class="wall-head">
-      <div class="thanks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Thank you. You’re on the wall.</span></div>
-      <h1>What the Lab means to us</h1>
-      <p class="hint">Answers appear here live as people share them.</p>
+      <div class="thanks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nice. Yours is on the wall.</span></div>
+      <h1>Our <em>“so that”</em> wall</h1>
+      <p class="quote"><q>Meet for purpose, not for time.</q><span>Priya Parker</span></p>
       <p class="join" id="join">Add yours at <b>contribute.weand.me</b></p>
       <p class="count" id="count"></p>
+      <div class="tally" id="tally"></div>
     </div>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="cols" id="cols"></div>
-    <button class="again" id="again" type="button">Add another answer</button>
+    <div class="grid" id="grid"></div>
+    <button class="again" id="again" type="button">Build another one</button>
   </section>
 
   <footer><img src="/assets/url-blue.png" alt="www.weand.me" width="176" height="22"></footer>
@@ -215,140 +247,142 @@ footer img{display:inline-block}
 </main>
 
 <script>
-/* contribute.weand.me, Connectors Lab session (Nov 25, 2026).
-   The earlier "How did you get booked?" page lives on at /booked-2027.html.
-   Live wall for screen sharing: contribute.weand.me/?view=wall   Test run (not kept): ?p=test */
-const PROMPT = "lab-spaces";
-const WORDS = [
-  { key: "sanctuary", name: "Sanctuary", color: "#903F97", pale: "#F6F0F7",
-    define: "A sanctuary is a space where…", love: "What I love most about a space like that…",
-    hold1: "I can exhale and be fully myself", hold2: "Nobody needs me to perform" },
-  { key: "sandbox", name: "Sandbox", color: "#6BA51F", pale: "#F6FAF0",
-    define: "A sandbox is a space where…", love: "What I love most about a space like that…",
-    hold1: "I can try something half-baked", hold2: "Mistakes turn into the fun part" },
-  { key: "skills", name: "Skills Lab", color: "#1071B9", pale: "#EDF4FA",
-    define: "A skills lab is a space where…", love: "What I love most about a space like that…",
-    hold1: "I practice the thing until it’s mine", hold2: "I leave with something I’ll use next week" },
+/* contribute.weand.me home page, the "so that" machine (Dec 3, 2026, Contribution Method implementation session).
+   Live wall for screen sharing: contribute.weand.me/?view=wall   Test run (not kept with the real ones): ?p=test */
+const PROMPT = "so-that";
+const ICON = {
+  time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  money: '<path d="M12 3v18M16.5 7.5c-.8-1.3-2.4-2-4.5-2-2.6 0-4.3 1.2-4.3 3.1 0 4.4 9.1 2 9.1 6.6 0 1.900-1.900 3.300-4.800 3.300-2.300 0-4.100-.9-4.900-2.400"/>',
+  status: '<path d="M4 20h16M7 20v-5M12 20V10M17 20V4"/>',
+  reputation: '<path d="M12 3.5l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z"/>',
+};
+const CUR = [
+  { key: "time", name: "Time", color: "#1071B9", pale: "#EDF4FA", hold: "you get an hour of your week back" },
+  { key: "money", name: "Money", color: "#6BA51F", pale: "#F6FAF0", hold: "your shop hits its numbers this quarter" },
+  { key: "status", name: "Status", color: "#903F97", pale: "#F6F0F7", hold: "you become the go-to person on your team" },
+  { key: "reputation", name: "Reputation", color: "#3C3C3C", pale: "#F1F3F6", hold: "people trust you when it comes time for a promotion" },
 ];
 const API = "https://contribute-api.weand.me/submit";
 const WALL = API.replace(/submit$/, "wall");
 
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-const promptId = params.get("p") === "test" ? "test" : PROMPT;
+const promptId = params.get("p") === "test" ? "so-that-test" : PROMPT;
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const go = step => { document.body.dataset.step = step; window.scrollTo(0, 0); dispatchEvent(new Event("stepchange")); };
-const setColor = w => { document.body.style.setProperty("--c", w.color); document.body.style.setProperty("--pale", w.pale); };
+const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + "</svg>";
 
-/* ---------- answers, kept as drafts so a refresh loses nothing ---------- */
-const store = "lab-draft-" + promptId;
-let answers = {};
-try { answers = JSON.parse(localStorage.getItem(store) || "{}"); } catch (e) {}
-const save = () => { try { localStorage.setItem(store, JSON.stringify(answers)); } catch (e) {} };
+/* ---------- the draft, kept so a refresh loses nothing ---------- */
+const store = "so-that-draft-" + promptId;
+let draft = {};
+try { draft = JSON.parse(localStorage.getItem(store) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(store, JSON.stringify(draft)); } catch (e) {} };
 
-let at = 0;
-function show(i) {
-  at = i;
-  const w = WORDS[i];
-  setColor(w);
-  $("#bigWord").textContent = w.name;
-  $("#defineLabel").textContent = w.define;
-  $("#loveLabel").textContent = w.love;
-  $("#define").placeholder = w.hold1;
-  $("#love").placeholder = w.hold2;
-  $("#define").value = answers[w.key + "-define"] || "";
-  $("#love").value = answers[w.key + "-love"] || "";
-  [...$("#dots").children].forEach((d, k) => d.className = k === i ? "on" : k < i ? "past" : "");
-  $("#nextLbl").textContent = i === WORDS.length - 1 ? "Add mine to the wall" : "Next";
-  $("#skip").textContent = i === WORDS.length - 1 ? "Skip and see the wall" : "Skip this one";
-  $("#err").textContent = "";
-  go("word");
-}
-["define", "love"].forEach(f => $("#" + f).addEventListener("input", e => { answers[WORDS[at].key + "-" + f] = e.target.value; save(); }));
-
-$("#start").onclick = () => show(0);
-$("#back").onclick = () => at ? show(at - 1) : go("ask");
-$("#next").onclick = () => at < WORDS.length - 1 ? show(at + 1) : send();
-$("#skip").onclick = () => {
-  answers[WORDS[at].key + "-define"] = answers[WORDS[at].key + "-love"] = "";
-  save();
-  at < WORDS.length - 1 ? show(at + 1) : send();
+/* tidy the two halves so they read as one sentence */
+const tidyAsk = t => String(t || "").replace(/\s+/g, " ").trim().replace(/[.!?,;:\s]+$/, "");
+const tidySo = t => {
+  let s = String(t || "").replace(/\s+/g, " ").trim().replace(/^so that\s*/i, "").replace(/^[,.\s]+/, "");
+  if (s && !/[.!?]$/.test(s)) s += ".";
+  return s;
 };
 
-/* ---------- sending: one record with all six short answers ---------- */
+$("#chips").innerHTML = CUR.map(c =>
+  '<button class="chip" type="button" data-k="' + c.key + '" aria-pressed="false" style="--k:' + c.color + '">' + svg(c.key) + c.name + "</button>").join("");
+
+function paint() {
+  const c = CUR.find(x => x.key === draft.currency);
+  document.body.style.setProperty("--c", c ? c.color : "#1071B9");
+  document.body.style.setProperty("--pale", c ? c.pale : "#EDF4FA");
+  [...$("#chips").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === draft.currency));
+  $("#soText").placeholder = (c || CUR[0]).hold;
+  const a = tidyAsk(draft.ask), s = tidySo(draft.so), out = $("#outText");
+  if (!a && !s) { out.className = "blank"; out.textContent = "Your sentence builds here as you type."; }
+  else { out.className = ""; out.innerHTML = esc(a || "…") + ' <b class="st">so that</b> ' + esc(s || "…"); }
+}
+$("#askText").value = draft.ask || "";
+$("#soText").value = draft.so || "";
+$("#askText").addEventListener("input", e => { draft.ask = e.target.value; save(); paint(); });
+$("#soText").addEventListener("input", e => { draft.so = e.target.value; save(); paint(); });
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  draft.currency = b.dataset.k; save(); paint();
+});
+paint();
+
+$("#start").onclick = () => { $("#err").textContent = ""; go("build"); };
+$("#back").onclick = () => go("ask");
+$("#skip").onclick = () => openWall(false);
+
+/* ---------- sending ---------- */
+let mineIds = [];
+try { mineIds = JSON.parse(localStorage.getItem("so-that-mine-" + promptId) || "[]"); } catch (e) {}
 async function send() {
-  const fields = {};
-  for (const [k, v] of Object.entries(answers)) if (v && v.trim()) fields[k] = v.trim();
-  if (!Object.keys(fields).length) return openWall(false);
-  // a readable version for the export spreadsheet
-  const text = WORDS.map(w => {
-    const d = fields[w.key + "-define"], l = fields[w.key + "-love"];
-    return d || l ? w.name + ": " + [d && w.define.replace("…", " " + d), l && "Loves: " + l].filter(Boolean).join(" / ") : "";
-  }).filter(Boolean).join("\n");
-  const btn = $("#next");
-  btn.classList.add("sending"); btn.disabled = true; $("#err").textContent = "";
-  let ok = false;
+  const a = tidyAsk(draft.ask), s = tidySo(draft.so), err = $("#err");
+  if (a.length < 3) { err.textContent = "Start with step 1: type your sentence."; $("#askText").focus(); return; }
+  if (!draft.currency) { err.textContent = "Tap a currency in step 2."; return; }
+  if (s.length < 4) { err.textContent = "Finish the sentence in step 3."; $("#soText").focus(); return; }
+  const fields = { ask: a, currency: draft.currency, "so-that": s };
+  const btn = $("#send");
+  btn.classList.add("sending"); btn.disabled = true; err.textContent = "";
+  let ok = false, id = "";
   for (let attempt = 0; attempt < 4 && !ok; attempt++) {
     if (attempt) await new Promise(r => setTimeout(r, 800 * 2 ** attempt + Math.random() * 600));
     try {
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: promptId, text, fields, website: $("#website").value }) });
+        body: JSON.stringify({ prompt: promptId, text: a + " so that " + s, fields, website: $("#website").value }) });
       ok = r.ok;
+      if (ok) id = (await r.json()).id || "";
     } catch (e) {}
   }
   btn.classList.remove("sending"); btn.disabled = false;
-  if (!ok) { $("#err").textContent = "That didn’t go through. Your answers are still here, tap again."; return; }
-  mine = fields;
-  answers = {}; save();
+  if (!ok) { err.textContent = "That didn’t go through. Your words are still here, tap again."; return; }
+  if (id) { mineIds.push(id); try { localStorage.setItem("so-that-mine-" + promptId, JSON.stringify(mineIds)); } catch (e) {} }
+  pending = { id: id || "p" + Date.now(), at: new Date().toISOString(), fields };
+  draft = {}; save();
+  $("#askText").value = $("#soText").value = ""; paint();
   openWall(true);
 }
+$("#send").onclick = send;
 
 /* ---------- the live wall ---------- */
-let mine = null, seen = new Set(), first = true, tab = 0, timer;
-$("#cols").innerHTML = WORDS.map((w, i) =>
-  '<div class="col' + (i ? "" : " on") + '" style="--c:' + w.color + ';--pale:' + w.pale + '"><h2>' + w.name +
-  '</h2><p class="q">' + esc(w.define) + '</p><div class="list" id="list-' + w.key + '"><p class="empty">Waiting for the first answer…</p></div></div>').join("");
-$("#tabs").innerHTML = WORDS.map((w, i) =>
-  '<button role="tab" type="button" aria-selected="' + !i + '" style="--c:' + w.color + '">' + w.name + "</button>").join("");
-[...$("#tabs").children].forEach((b, i) => b.onclick = () => {
-  tab = i;
-  [...$("#tabs").children].forEach((x, k) => x.setAttribute("aria-selected", k === i));
-  [...$("#cols").children].forEach((c, k) => c.classList.toggle("on", k === i));
-});
-
-function card(w, f, isNew, isMine) {
-  const d = f[w.key + "-define"], l = f[w.key + "-love"];
-  if (!d && !l) return "";
-  return '<div class="item' + (isNew ? " new" : "") + (isMine ? " mine" : "") + '">' + (isMine ? "<small>Yours</small>" : "") +
-    (d ? "<p>…" + esc(d) + "</p>" : "") + (l ? "<p><b>Loves:</b> " + esc(l) + "</p>" : "") + "</div>";
+let pending = null, seen = new Set(), first = true, timer;
+function card(it, isNew) {
+  const f = it.fields || {}, c = CUR.find(x => x.key === f.currency);
+  if (!f.ask || !f["so-that"] || !c) return "";
+  const isMine = mineIds.includes(it.id) || (pending && pending.id === it.id);
+  return '<div class="item' + (isNew ? " new" : "") + (isMine ? " mine" : "") + '" style="--k:' + c.color + '"><p>' + esc(f.ask) +
+    " <b>so that</b> " + esc(f["so-that"]) + "</p><small>" + c.name + (isMine ? " · Yours" : "") + "</small></div>";
 }
-
 async function refresh() {
   try {
     const r = await fetch(WALL + "?p=" + promptId, { cache: "no-store" });
-    const { items } = await r.json();
+    let { items } = await r.json();
+    items = items.filter(it => it.fields && it.fields.ask && it.fields["so-that"]);
+    if (pending && !items.some(it => it.id === pending.id)) items.push(pending); // show yours right away, before the wall catches up
+    else pending = null;
     items.sort((a, b) => a.at < b.at ? 1 : -1); // newest first
-    let fresh = 0;
-    WORDS.forEach(w => {
-      const html = items.map(it => card(w, it.fields, !first && !seen.has(it.id), mine && JSON.stringify(it.fields) === JSON.stringify(mine))).join("");
-      $("#list-" + w.key).innerHTML = html || '<p class="empty">Waiting for the first answer…</p>';
-    });
-    items.forEach(it => { if (!seen.has(it.id)) fresh++; seen.add(it.id); });
+    $("#grid").innerHTML = items.map(it => card(it, !first && !seen.has(it.id))).join("") ||
+      '<p class="empty">Waiting for the first one…</p>';
+    items.forEach(it => seen.add(it.id));
     const n = items.length;
-    $("#count").textContent = n ? n + (n === 1 ? " person has" : " people have") + " added to the wall" : "";
+    $("#count").textContent = n ? n + " on the wall" : "";
+    $("#tally").innerHTML = n < 2 ? "" : CUR.map(c => {
+      const k = items.filter(it => it.fields.currency === c.key).length;
+      return k ? '<span style="--k:' + c.color + '">' + c.name + " " + k + "</span>" : "";
+    }).join("");
     first = false;
   } catch (e) {}
 }
 function openWall(answered) {
   document.body.classList.toggle("answered", answered);
-  setColor(WORDS[tab]);
   go("wall");
   refresh();
   clearInterval(timer);
   timer = setInterval(() => { if (!document.hidden) refresh(); }, 5000);
 }
-$("#again").onclick = () => { clearInterval(timer); show(0); };
-if (params.get("view") === "wall") openWall(false);
+$("#again").onclick = () => { clearInterval(timer); document.body.classList.remove("answered"); go("build"); };
+if (params.get("view") === "wall") { document.body.classList.add("wallonly"); openWall(false); }
 else $("#join").style.display = "none";
 
 /* ---------- the floating room: speech bubbles with simple physics ----------
